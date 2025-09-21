@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weight Loss Recipes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #f0f2f0, #000c40);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+        .card {
+            border-radius: 20px;
+            background-color: #1e1e2f;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        .card-title {
+            font-weight: 600;
+            color: #ffd369;
+        }
+        .card-text {
+            color: #eee;
+        }
+        h2 {
+            font-weight: bold;
+            color: #ffd369;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 24px;
+            color: #ffd369 !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">⚡ FITNESS TRACKER</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h2 class="text-center mb-5">🥗 Weight Loss Recipes</h2>
+        <div class="row">
+            {% for recipe in recipes %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <img src="{{ url_for('static', filename=recipe.image) }}" class="card-img-top" alt="{{ recipe.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ recipe.name }}</h5>
+                        <p class="card-text">{{ recipe.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
